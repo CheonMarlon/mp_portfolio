@@ -1,5 +1,5 @@
 /*
- * Edit your projects here.
+ * Edit your projects here. The first three appear in Selected Work.
  *  shots:       image paths, relative to index.html
  *  video:       optional YouTube video ID; adds a "Demo" tab to the project
  *  videoPoster: optional image path for the video thumbnail (defaults to YouTube's)
@@ -50,6 +50,56 @@ export const PROJECTS = [
   {
     n: '02',
     year: '2026',
+    role: 'Developer',
+    title: 'Flibbi',
+    sub: 'Digital Scrapbook & Flipbook Studio',
+    desc: 'Turn photos into interactive scrapbooks and albums, personalize them with music or a letter, and share them as flipbooks.',
+    does: [
+      'Scrapbook editor with photo layouts, text, and decorations',
+      'Interactive flipbook preview with a custom soundtrack',
+      'Shareable links for published albums',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    links: { live: 'https://flibbi.vercel.app/' },
+    views: {
+      web: {
+        label: 'Scrapbook studio',
+        shots: [
+          'assets/images/projects/flibbi-edit.png',
+          'assets/images/projects/flibbi-home.png',
+          'assets/images/projects/flibbi-share.png',
+        ],
+      },
+    },
+  },
+  {
+    n: '03',
+    year: '2026',
+    role: 'Developer',
+    title: 'Editio',
+    sub: 'Reusable Editorial UI Components',
+    desc: 'An editorial design system with reusable components for content-rich sites, plus live previews and code examples.',
+    does: [
+      'Reusable components for editorial layouts, typography, and motion',
+      'Component previews with copyable source and React examples',
+      'Installation and usage documentation',
+    ],
+    tech: ['HTML', 'CSS', 'React'],
+    links: { live: 'https://editio-ui.vercel.app/' },
+    views: {
+      web: {
+        label: 'Component library',
+        shots: [
+          'assets/images/projects/editio-home.png',
+          'assets/images/projects/editio-sample.png',
+          'assets/images/projects/editio-install.png',
+        ],
+      },
+    },
+  },
+  {
+    n: '04',
+    year: '2026',
     role: 'Sole Developer',
     does: [
       'Designed and developed the frontend',
@@ -78,7 +128,7 @@ export const PROJECTS = [
     },
   },
   {
-    n: '03',
+    n: '05',
     year: '2026',
     role: 'Sole Developer',
     does: [

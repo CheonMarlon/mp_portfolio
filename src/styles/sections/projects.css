@@ -77,6 +77,52 @@
   outline: 2px solid #fff;
   outline-offset: 8px;
 }
+.more-projects {
+  margin-top: clamp(32px, 6vw, 80px);
+}
+.more-projects h3 {
+  font-size: clamp(20px, 2.5vw, 32px);
+  line-height: 1.15;
+}
+.more-projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.more-projects li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.more-projects h4 {
+  font-size: clamp(16px, 2vw, 22px);
+  margin: 0 0 4px;
+}
+.more-projects p {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 0;
+}
+.more-projects button {
+  min-height: 44px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 700 12px var(--b);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.more-projects button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
 .sh {
   position: absolute;
   left: 8%;

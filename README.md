@@ -40,14 +40,14 @@ Stylesheet load order is set in `index.html` and matters (later files can overri
 - `main.js` imports each feature dynamically inside `safeRun()`. A syntax error, a missing
   element or a failing CDN disables that one feature; everything else keeps running.
 - Feature modules have no top-level side effects: they only export `init()`.
-- If the intro loader fails, `main.js` removes the overlay. A 15 s inline timer in `index.html`
-  does the same if `main.js` itself never loads.
+- The Agent Pinpin intro only plays from the About section’s Play intro button.
 - three.js (globe + badge) loads from a CDN; if it's blocked, only those two scenes are skipped.
 - The page content is static HTML, so it still reads with JavaScript off.
 
 ## Common edits
 
-- **Add a project:** append an object to `src/data/projects.js` (screenshots go in `shots`).
+- **Add a project:** add an object to `src/data/projects.js` (screenshots go in `shots`). The first
+  three appear in Selected Work; the rest appear in More Projects.
 - **Change the tech stack:** edit `src/data/stack.js`.
 - **Add a feature:** create `src/features/my-thing.js` exporting `init()`, then add one line to
   the right list in `src/main.js`.

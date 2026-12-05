@@ -1,24 +1,11 @@
 export function init() {
-  const root = document.documentElement,
-    el = document.getElementById('gb'),
+  const el = document.getElementById('gb'),
     cv = el.querySelector('canvas'),
     x = cv.getContext('2d'),
-    pt = document.getElementById('gbp');
-  root.classList.add('ld');
-  const RMq = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let ready = document.readyState === 'complete';
-  addEventListener('load', () => (ready = true));
-  if (RMq) {
-    const go = () =>
-      setTimeout(() => {
-        el.style.transition = 'opacity .4s';
-        el.style.opacity = 0;
-        root.classList.remove('ld');
-        setTimeout(() => el.remove(), 450);
-      }, 400);
-    ready ? go() : addEventListener('load', go);
-    return;
-  }
+    trigger = document.getElementById('play-intro'),
+    reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!x || !el.showModal) return;
+
   let W, H, D;
   const fit = () => {
     D = Math.min(devicePixelRatio || 1, 2);
@@ -28,15 +15,6 @@ export function init() {
     cv.height = H * D;
     x.setTransform(D, 0, 0, D, 0, 0);
   };
-  fit();
-  addEventListener('resize', fit);
-  let t0 = performance.now(),
-    skip = false,
-    freed = false;
-  el.querySelector('.skip').onclick = () => (skip = true);
-  addEventListener('keydown', (e) => {
-    if (['Enter', 'Escape', ' '].includes(e.key)) skip = true;
-  });
   const cl = (v, a, b) => Math.min(b, Math.max(a, v)),
     sg = (t, a, b) => cl((t - a) / (b - a), 0, 1),
     E = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
@@ -200,32 +178,34 @@ export function init() {
       x.stroke();
     }
   }
+  let frame, start;
   function loop(now) {
-    let t = (now - t0) / 1000;
-    if (skip && t < 4.6) {
-      t0 = now - 4600;
-      t = 4.6;
-    }
-    if (!ready && t > 4.6) {
-      t0 = now - 4600;
-      t = 4.6;
-    }
-    if (t >= 4.6 && !freed) {
-      freed = true;
-      root.classList.remove('ld');
-    }
-    pt.textContent =
-      'LOADING ' +
-      String(Math.round(t >= 4.6 ? 100 : Math.min(95, (t / 4.6) * 100))).padStart(3, '0') +
-      '%';
-    if (t >= 4.6) pt.style.opacity = 0;
-    draw(t);
-    el.style.background = 'transparent';
+    if (!el.open) return;
+    if (reducedMotion.matches) return;
+    const t = (now - start) / 1000;
     if (t >= 5.5) {
-      el.remove();
+      el.close();
       return;
     }
-    requestAnimationFrame(loop);
+    draw(t);
+    frame = requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+
+  trigger.addEventListener('click', () => {
+    if (el.open) return;
+    if (!reducedMotion.matches) {
+      fit();
+      draw(0);
+      addEventListener('resize', fit);
+      start = performance.now();
+      frame = requestAnimationFrame(loop);
+    }
+    el.showModal();
+  });
+  el.addEventListener('close', () => {
+    cancelAnimationFrame(frame);
+    removeEventListener('resize', fit);
+    trigger.focus({ preventScroll: true });
+  });
+  trigger.hidden = false;
 }

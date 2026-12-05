@@ -22,10 +22,9 @@ export function init() {
     return ['github', 'live']
       .map((k) => {
         const name = k === 'github' ? 'GitHub' : 'Live site';
-        return p.links[k]
-          ? `<a href="${p.links[k]}" target="_blank" rel="noopener">${name} ↗</a>`
-          : `<span>${name} link — add later</span>`;
+        return p.links[k] ? `<a href="${p.links[k]}" target="_blank" rel="noopener">${name} ↗</a>` : '';
       })
+      .concat(p.note ? `<span>${p.note}</span>` : '')
       .join('');
   }
   function bind() {
@@ -137,8 +136,10 @@ ${web ? `<div class="bw"><div class="bh"><i></i><i></i><i></i><u>${p.title.toLow
     document.body.style.overflow = '';
     opener && opener.focus();
   }
-  document.querySelectorAll('.fold').forEach((b) => (b.onclick = () => open(+b.dataset.i, b)));
-  md.onclick = (e) => e.target === md && close();
+  document.querySelectorAll('#work button[data-i]').forEach((b) => (b.onclick = () => open(+b.dataset.i, b)));
+  md.onclick = (e) => {
+    if (e.target === md) close();
+  };
   addEventListener('keydown', (e) => {
     if (!md.classList.contains('on')) return;
     if (e.key === 'Escape') close();

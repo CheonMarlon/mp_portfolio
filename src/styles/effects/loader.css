@@ -1,9 +1,21 @@
 #gb {
   position: fixed;
   inset: 0;
-  z-index: 9999;
-  background: #000;
-  touch-action: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--fg);
+  background: transparent;
+}
+#gb::backdrop {
+  background: transparent;
+}
+html:has(#gb[open]) {
+  overflow: hidden;
 }
 #gb canvas {
   position: absolute;
@@ -12,46 +24,60 @@
   height: 100%;
   display: block;
 }
-#gb .gbt,
-#gb .skip {
-  font:
-    700 11px 'Courier New',
-    monospace;
-  letter-spacing: 0.2em;
-  position: absolute;
-  bottom: 22px;
-}
-#gb .gbt {
-  left: 20px;
-  color: #777;
-  transition: opacity 0.3s;
+.intro-title {
+  display: none;
 }
 #gb .skip {
-  all: unset;
   cursor: pointer;
   position: absolute;
   right: 20px;
-  bottom: 18px;
-  font:
-    700 11px 'Courier New',
-    monospace;
-  letter-spacing: 0.2em;
-  color: #888;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  font: 700 12px var(--b);
+  color: var(--fg);
+  background: var(--bg);
   padding: 10px 14px;
-  border: 1px solid #333;
+  border: 1px solid var(--mut);
   border-radius: 99px;
 }
 #gb .skip:hover,
 #gb .skip:focus-visible {
   color: #000;
   background: #fff;
-  outline: none;
 }
-html.ld {
-  overflow: hidden;
+#gb .skip:focus-visible,
+#play-intro:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
 }
-html.ld .title .ln i,
-html.ld .arc,
-html.ld .me {
-  animation-play-state: paused;
+#play-intro {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font: 700 13px var(--b);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#play-intro:hover {
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  #gb {
+    background: var(--bg);
+  }
+  #gb canvas {
+    display: none;
+  }
+  .intro-title {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    margin: 0;
+    font: 900 clamp(24px, 7vw, 72px) var(--d);
+    text-transform: uppercase;
+  }
 }

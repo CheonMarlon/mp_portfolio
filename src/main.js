@@ -18,6 +18,7 @@ const CONTENT = [
 ];
 
 const BEHAVIOUR = [
+  ['intro', './features/loader.js'],
   ['project-modal', './features/projects/project-modal.js'],
   ['reveal', './features/reveal.js'],
   ['hero-marquee', './features/hero-marquee.js'],
@@ -41,15 +42,7 @@ const runFeature = ([name, path]) =>
 
 const runAll = (features) => Promise.all(features.map(runFeature));
 
-/** If the intro loader can't run, never leave the visitor stuck behind it. */
-function removeLoaderOverlay() {
-  document.documentElement.classList.remove('ld');
-  document.getElementById('gb')?.remove();
-}
-
 async function boot() {
-  runFeature(['loader', './features/loader.js']).then((ok) => ok || removeLoaderOverlay());
-
   await runAll(CONTENT);
   await runAll(BEHAVIOUR);
   await safeRun('three.js', () => loadScript(THREE_URL).then(() => runAll(SCENES_3D)));
